@@ -1,0 +1,12 @@
+GLOWIA - installation sur iPad / iPhone (gratuit, privé)
+
+1. Créer un compte GitHub gratuit (github.com), puis un dépôt "glowia" (New repository, Public).
+2. Y déposer TOUS les fichiers de ce dossier : Add file > Upload files, puis Commit changes.
+3. Settings > Pages > Source : "Deploy from a branch", branche main, dossier /(root). Save.
+4. Après 1 à 2 minutes, ouvrir l'adresse indiquée dans Safari, puis Partager > "Sur l'écran d'accueil".
+5. Glowia s'ouvre alors comme une appli et fonctionne hors connexion.
+
+Note : un dépôt Public rend le code visible, pas tes données (elles restent sur ton appareil).
+
+IA (facultatif) : Profil > Confidentialité > IA externe > "Remplir pour Gemini", coller ta clé gratuite
+(aistudio.google.com), "Tester la connexion", puis activer.
