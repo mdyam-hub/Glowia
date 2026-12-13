@@ -30,7 +30,7 @@ const MOODCOL = ['#c98d84', '#d9b38c', '#d8cfae', '#b9c99b', '#8fbf93'];
 /* ---------- État ---------- */
 const S0 = () => ({
   v: 1,
-  settings: { theme: 'auto', pin: null, salt: null, name: '', birth: '', ai: { on: false, url: '', model: '', key: '' } },
+  settings: { theme: 'dark', pin: null, salt: null, name: '', birth: '', ai: { on: false, url: '', model: '', key: '' } },
   journal: [], chats: [], mood: {}, intention: {}, gratitude: {},
   m369: { text: '', start: '', log: {} }, m555: { text: '', start: '', log: {} },
   script: '', wishes: [], goals: [], beliefs: [], favs: [], myAffs: [], affRead: {},
@@ -172,6 +172,15 @@ function drawTabs() {
   const fab = $('#fab');
   if (fab) fab.hidden = (cur === 'chat');
 }
+/* Petites étoiles scintillantes en fond */
+function mountStars() {
+  const box = h('div', { id: 'stars' });
+  for (let i = 0; i < 38; i++) {
+    const s = 5 + Math.random() * 9;
+    box.append(h('i', { style: 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;--s:' + s.toFixed(1) + 'px;--d:' + (2.5 + Math.random() * 4).toFixed(1) + 's;--l:-' + (Math.random() * 6).toFixed(1) + 's' }));
+  }
+  document.body.prepend(box);
+}
 /* Boutons flottants : confident IA et rituel du jour, accessibles partout */
 function mountFab() {
   const fab = h('div', { id: 'fab' },
@@ -215,6 +224,7 @@ async function boot() {
   adopt(data);
   applyTheme();
   mountFab();
+  mountStars();
   drawTabs();
   go('home');
   showLock();

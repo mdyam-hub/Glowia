@@ -1,4 +1,4 @@
-const V='glowia-v2';
+const V='glowia-v9';
 const FILES=['./','index.html','style.css','core.js','data.js','v-home.js','v-journal.js','v-chat.js','v-manifest.js','v-spirit.js','v-profile.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});

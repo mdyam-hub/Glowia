@@ -1,8 +1,8 @@
 :root{
-  --bg:#f4ece0;--card:#fbf6ee;--ink:#1c1a17;--muted:#7a6f60;--gold:#b08d57;--champ:#e8d5b0;--line:#e0d3bd;--danger:#a4473d;
+  --bg:#f4f2f7;--card:#fbfafd;--ink:#17141c;--muted:#6f6a7c;--gold:#6a55a3;--champ:#e4def2;--line:#dcd6e8;--danger:#a4473d;--glow:#8a74c4;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120f;--card:#1e1b17;--ink:#f1e7d3;--muted:#a09580;--gold:#c9a96a;--champ:#3a3226;--line:#2f2a22;--danger:#d27a6f}}
-:root[data-theme="dark"]{--bg:#14120f;--card:#1e1b17;--ink:#f1e7d3;--muted:#a09580;--gold:#c9a96a;--champ:#3a3226;--line:#2f2a22;--danger:#d27a6f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060509;--card:#0f0d16;--ink:#f3f1f6;--muted:#9a94ab;--gold:#d9d6e6;--champ:#241d38;--line:#262038;--danger:#d27a6f;--glow:#7a62b8}}
+:root[data-theme="dark"]{--bg:#060509;--card:#0f0d16;--ink:#f3f1f6;--muted:#9a94ab;--gold:#d9d6e6;--champ:#241d38;--line:#262038;--danger:#d27a6f;--glow:#7a62b8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:16px;line-height:1.45}
 h1,h2,h3{font-family:"Iowan Old Style","Palatino",Georgia,serif;font-weight:500;letter-spacing:.01em;margin:0 0 .5rem}
@@ -81,3 +81,29 @@ button.danger{color:var(--danger);border-color:var(--danger);background:none}
 .check{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .check:last-child{border-bottom:0}
 .check input{width:22px;height:22px;flex:none}
+
+body{background-image:radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--glow) 22%,transparent),transparent 60%);background-attachment:fixed}
+.card{box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 8%,transparent)}
+.hero h1{letter-spacing:.04em}
+.bub.me{background:var(--glow);color:#fff}
+.chip.on,.seg button.on{box-shadow:0 0 12px color-mix(in srgb,var(--gold) 35%,transparent)}
+button.btn{background:var(--ink);color:var(--bg)}
+button.gold{background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 60%,#fff));color:#17141c}
+button.btn.ghost{background:none;color:var(--ink)}
+button.btn.danger{background:none;color:var(--danger)}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#stars i{position:absolute;width:var(--s);height:var(--s);background:var(--ink);opacity:0;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  animation:tw var(--d) ease-in-out var(--l) infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.75;transform:scale(1)}}
+:root:not([data-theme="dark"]) #stars i{filter:none}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #stars{opacity:.35}}
+:root[data-theme="light"] #stars{opacity:.35}
+@media (prefers-reduced-motion:reduce){#stars i{animation:none;opacity:.35}}
+main,nav#tabs,#fab{position:relative;z-index:1}
+nav#tabs,#fab{position:fixed}
+
+:root[data-theme="light"] button.gold,:root:not([data-theme="dark"]) button.gold{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.gold{color:#17141c}}
+:root[data-theme="dark"] button.gold{color:#17141c}
+.fab{color:#17141c}
